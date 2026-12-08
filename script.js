@@ -141,3 +141,37 @@ if ("IntersectionObserver" in window) {
 
     document.querySelectorAll("main > section").forEach((s) => suivi.observe(s));
 }
+
+/* Formulaire de contact (Netlify Forms) : envoi sans recharger la page */
+const formContact = document.getElementById("form-contact");
+if (formContact) {
+    const statut = document.getElementById("form-statut");
+    const bouton = formContact.querySelector('button[type="submit"]');
+
+    formContact.addEventListener("submit", (e) => {
+        e.preventDefault();
+        statut.className = "form-statut";
+        statut.textContent = "Envoi en cours…";
+        bouton.disabled = true;
+
+        const donnees = new FormData(formContact);
+        if (!donnees.has("form-name")) donnees.append("form-name", formContact.getAttribute("name"));
+
+        fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(donnees).toString()
+        })
+            .then((rep) => {
+                if (!rep.ok) throw new Error(rep.status);
+                formContact.reset();
+                statut.classList.add("succes");
+                statut.textContent = "Merci ! Votre message a bien été envoyé, je vous répondrai rapidement.";
+            })
+            .catch(() => {
+                statut.classList.add("erreur");
+                statut.textContent = "Une erreur est survenue. Vous pouvez m'écrire directement à nohanleroy@gmail.com.";
+            })
+            .finally(() => { bouton.disabled = false; });
+    });
+}

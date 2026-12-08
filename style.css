@@ -208,3 +208,8 @@ footer { margin-top: 2rem; padding: 1.5rem; text-align: center; font-size: 0.9re
     border: 1px solid var(--accent);
     border-radius: 999px;
 }
+/* Formulaire de contact : champ anti-spam caché et message de statut */
+.cache { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-statut { margin-top: 1rem; font-weight: 600; }
+.form-statut.succes { color: #1a7f37; }
+.form-statut.erreur { color: #c62828; }
