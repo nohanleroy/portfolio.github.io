@@ -140,12 +140,14 @@
             <h4>Mes coordonnées : </h4>
             <p>Mail : <a href="mailto:nohanleroy@gmail.com">nohanleroy@gmail.com</a></p>
             <p><a href="https://github.com/nohanleroy" target="_blank" rel="noopener"><img src="images/logo_github.png" alt="GitHub de Nohan Leroy" height="50"></a></p>
-            <form action="" method="post">
+            <form name="contact" id="form-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="subject" value="Nouveau message depuis le portfolio (%{submissionId})">
+                <p class="cache"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                 <label for="nom">Nom:</label>
                 <input type="text" id="nom" name="nom" placeholder="Martin Dupont" required>
 
                 <label for="mail">Email:</label>
-                <input type="email" id="mail" name="mail" placeholder="martindupont@email.com" required>
+                <input type="email" id="mail" name="email" placeholder="martindupont@email.com" required>
 
                 <label for="msg">Message:</label>
                 <textarea id="msg" name="msg" rows="4" required></textarea>
@@ -173,6 +175,7 @@
                 <br>
                 <button type="submit">Envoyer</button>
                 <button type="reset">Annuler</button>
+                <p id="form-statut" class="form-statut" role="status" aria-live="polite"></p>
             </form>
         </section>
     </main>
