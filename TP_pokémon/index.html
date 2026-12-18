@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="Pokédex Archives : explore les Pokémon, leurs formes et leurs générations.">
+  <title>Pokédex Archives — Collection complète</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar">
+      <a class="brand" href="#" aria-label="Accueil Pokédex">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <span>POKÉDEX<span class="brand-light"> ARCHIVES</span></span>
+      </a>
+      <span class="top-note">COLLECTION NATIONALE · TOUTES LES GÉNÉRATIONS</span>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">LA GRANDE COLLECTION</p>
+      <h1>Tous les Pokémon<br><span>sans exception</span></h1>
+      <p class="hero-copy">Des premiers Pokémon de Kanto aux découvertes les plus récentes : explore les espèces, leurs formes régionales et leurs transformations.</p>
+      <a class="hero-link" href="#explorer">Explorer le Pokédex <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+    <div class="hero-star star-one">✦</div><div class="hero-star star-two">✧</div>
+  </header>
+
+  <main id="explorer" class="main-content">
+    <section class="intro-row">
+      <div>
+        <p class="eyebrow dark">LE GRAND INDEX</p>
+        <h2>Le Pokédex complet</h2>
+        <p class="section-copy">Les données sont chargées automatiquement depuis PokéAPI. Les formes sont affichées séparément pour pouvoir les retrouver facilement.</p>
+      </div>
+      <div class="total-counter"><strong id="total-count">…</strong><span>entrées chargées</span></div>
+    </section>
+
+    <div id="load-status" class="load-status" role="status" aria-live="polite">
+      <span class="loader"></span><span id="load-message">Connexion au Pokédex…</span>
+    </div>
+
+    <section class="toolbar" aria-label="Recherche et filtres">
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-name" type="search" placeholder="Rechercher un Pokémon ou une forme…" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <label class="select-wrap">
+        <span class="sr-only">Filtrer par génération</span>
+        <select id="filter-generation">
+          <option value="all">Toutes les générations</option>
+          <option value="1">Génération I · Kanto</option><option value="2">Génération II · Johto</option>
+          <option value="3">Génération III · Hoenn</option><option value="4">Génération IV · Sinnoh</option>
+          <option value="5">Génération V · Unys</option><option value="6">Génération VI · Kalos</option>
+          <option value="7">Génération VII · Alola</option><option value="8">Génération VIII · Galar / Hisui</option>
+          <option value="9">Génération IX · Paldea</option><option value="10">Génération X · nouveautés annoncées</option>
+        </select>
+      </label>
+      <label class="select-wrap">
+        <span class="sr-only">Filtrer par catégorie</span>
+        <select id="filter-category">
+          <option value="all">Toutes les catégories</option>
+          <option value="Classique">Pokémon classiques</option>
+          <option value="Légendaire">Légendaires</option>
+          <option value="Fabuleux">Fabuleux</option>
+        </select>
+      </label>
+      <label class="select-wrap">
+        <span class="sr-only">Filtrer par forme</span>
+        <select id="filter-form">
+          <option value="all">Toutes les formes</option>
+          <option value="base">Forme normale</option>
+          <option value="regional">Formes régionales</option>
+          <option value="mega">Méga-évolutions</option>
+          <option value="gigantamax">Gigamax</option>
+          <option value="other">Autres formes</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="type-filter" aria-label="Filtrer par types">
+      <div class="type-filter-head">
+        <span class="type-filter-title">Types</span>
+        <div class="match-mode" role="group" aria-label="Mode de correspondance">
+          <button type="button" class="mode-btn active" data-mode="any" aria-pressed="true">L'un des types</button>
+          <button type="button" class="mode-btn" data-mode="all" aria-pressed="false">Tous les types</button>
+        </div>
+      </div>
+      <div id="type-chips" class="type-chips"></div>
+    </section>
+
+    <div class="results-row">
+      <p id="results-label" aria-live="polite">Préparation des résultats…</p>
+      <button id="reset-filters" class="reset-button" type="button">Réinitialiser les filtres ↺</button>
+    </div>
+    <div id="generation-groups" class="generation-groups"></div>
+    <div id="empty-state" class="empty-state" hidden>
+      <span class="empty-symbol">◎</span><h3>Aucun Pokémon trouvé</h3>
+      <p>Essaie un autre nom ou modifie tes filtres.</p>
+      <button id="empty-reset" class="primary-button" type="button">Effacer la recherche</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><span class="brand-ball" aria-hidden="true"></span> POKÉDEX ARCHIVES</div>
+    <p>Un index non officiel créé par des fans, pour explorer les Pokémon.</p>
+    <p class="footer-small">Pokémon et les noms associés sont des marques de leurs propriétaires respectifs. Données et illustrations fournies par <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">PokéAPI</a>. Les formes et espèces annoncées récemment peuvent être ajoutées à mesure que les données publiques sont disponibles.</p>
+  </footer>
+
+  <dialog id="pokemon-dialog" class="pokemon-dialog">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Fermer">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

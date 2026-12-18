@@ -22,44 +22,54 @@ document.querySelectorAll("#parcours li > ul, #parcours li > .detail").forEach((
 const TPs = [
     {
         id: 1,
-        nom: "TP 1 : Virtualisation",
+        nom: "Virtualisation",
         annee: "Première année",
         photo: "images/logo_VirtualBox.png",
-        description: "Mise en place d'une machine virtuelle et création de comptes et permissions utilisateur.",
         specialite: "Réseau",
         competences: ["Virtualisation", "Gestion utilisateurs", "Gestion permissions utilisateurs"],
+        lien: "PDFs/TPs/TP01_VirtualBox.pdf",
         etapes: []
     },
     {
         id: 2,
-        nom: "TP 2 : Paramétrage",
+        nom: "Paramétrage Windows",
         annee: "Première année",
         photo: "images/logo_windows.png",
-        description: "Optimisation de la machine virtuelle, gestion des permissions et interdictions par groupe d'utilisateurs.",
         specialite: "Réseau",
         competences: ["Optimisation", "Sécurisation", "Maintenance système"],
+        lien: "PDFs/TPs/TP02_Parametrages_Windows.pdf",
         etapes: []
     },
     {
         id: 3,
-        nom: "TP 3 : Mise en réseau",
+        nom: "Mise en réseau",
         annee: "Première année",
         photo: "images/logo_reseau.png",
-        description: "Apprentissage de la mise en réseau à l'aide d'un outil de simulation (Simulateur réseau 3), routage.",
         specialite: "Réseau",
         competences: ["Adressage IP", "Configuration réseau", "Routage", "Diagnostic réseau"],
+        lien: "PDFs/TPs/TP03_Simulateur.pdf",
         etapes: []
     },
     {
         id: 4,
-        nom: "TP 4 : Routage (en cours)",
+        nom: "Routage (en cours)",
         annee: "Première année",
         photo: "images/logo_routeur.png",
-        description: "Création de sous-réseaux et remplissage de tables de routage.",
         specialite: "Réseau",
-        competences: ["Routage", ""],
+        competences: ["Routage", "Gestion et correction des problèmes réseau"],
+        lien: "PDFs/TPs/TP04_Routage.pdf",
         etapes: []
-    }
+    },
+    {
+        id: 5,
+        nom: "Catalogue",
+        annee: "Première année",
+        photo: "images/pokeball.png",
+        specialite: "Développement",
+        competences: ["HTML", "CSS", "JavaScript"],
+        lien: "TP_pokémon/index.html",
+        etapes: []
+    },
 ];
 
 function creerCarte(tp) {
@@ -85,8 +95,9 @@ function creerCarte(tp) {
             <span class="badge">${tp.specialite}</span>
             <h3>${tp.nom}</h3>
             
-            <p>${tp.description}</p>
             ${competences}
+            
+            ${tp.lien ? `<a class="lien-carte" href="${tp.lien}" target="_blank" rel="noopener">Voir le TP </a>` : ""}
 
             ${etapes}
         </div>`;
@@ -142,36 +153,25 @@ if ("IntersectionObserver" in window) {
     document.querySelectorAll("main > section").forEach((s) => suivi.observe(s));
 }
 
-/* Formulaire de contact (Netlify Forms) : envoi sans recharger la page */
-const formContact = document.getElementById("form-contact");
-if (formContact) {
-    const statut = document.getElementById("form-statut");
-    const bouton = formContact.querySelector('button[type="submit"]');
+/* Confort de navigation : barre de progression et bouton retour en haut */
 
-    formContact.addEventListener("submit", (e) => {
-        e.preventDefault();
-        statut.className = "form-statut";
-        statut.textContent = "Envoi en cours…";
-        bouton.disabled = true;
+const barre = document.createElement("div");
+barre.className = "progression";
 
-        const donnees = new FormData(formContact);
-        if (!donnees.has("form-name")) donnees.append("form-name", formContact.getAttribute("name"));
+const haut = document.createElement("button");
+haut.type = "button";
+haut.className = "remonter";
+haut.setAttribute("aria-label", "Retour en haut de la page");
+haut.textContent = "↑";
+haut.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-        fetch("/", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams(donnees).toString()
-        })
-            .then((rep) => {
-                if (!rep.ok) throw new Error(rep.status);
-                formContact.reset();
-                statut.classList.add("succes");
-                statut.textContent = "Merci ! Votre message a bien été envoyé, je vous répondrai rapidement.";
-            })
-            .catch(() => {
-                statut.classList.add("erreur");
-                statut.textContent = "Une erreur est survenue. Vous pouvez m'écrire directement à nohanleroy@gmail.com.";
-            })
-            .finally(() => { bouton.disabled = false; });
-    });
+document.body.append(barre, haut);
+
+function majDefilement() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    barre.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    haut.classList.toggle("visible", window.scrollY > 500); /* visible après 500 px de défilement */
 }
+
+window.addEventListener("scroll", majDefilement, { passive: true });
+majDefilement();

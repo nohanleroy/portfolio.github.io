@@ -9,8 +9,9 @@
 </head>
 
 
-<body> 
-    <header>
+<body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+<header>
         <div class="header-bar">
             <nav id="menu" aria-label="Navigation principale">
                 <a href="#accueil">Accueil</a>
@@ -24,7 +25,7 @@
         </div>
     </header>
 
-     <main>
+     <main id="contenu">
 
         <section id="accueil">
             <h1>Nohan LEROY</h1>
@@ -71,7 +72,7 @@
                 </ul>
             </article>
             <div class="actions">
-                <a class="btn" href="PDFs/CV_Nohan_Leroy.pdf" download="CV_Nohan_Leroy.pdf">Télécharger mon CV</a>
+                <a class="btn btn-principal" href="PDFs/CV_Nohan_Leroy.pdf" download="CV_Nohan_Leroy.pdf">Télécharger mon CV</a>
                 <a class="btn" href="PDFs/Lettre_Motivation_Nohan_Leroy_FR.pdf" download="Lettre_Motivation_Nohan_Leroy_FR.pdf">Lettre de motivation (FR)</a>
                 <a class="btn" href="PDFs/Lettre_Motivation_Nohan_Leroy_EN.pdf" download="Lettre_Motivation_Nohan_Leroy_EN.pdf">Lettre de motivation (EN)</a>
             </div>
@@ -84,6 +85,8 @@
                 <li><b>HTML :</b> structure d'une page, sections, liens, formulaires</li>
                 <li><b>CSS :</b> mise en page (flex, grid), responsive design, variables</li>
                 <li><b>JavaScript : </b>dynamisation des pages web</li>
+                <li><b>Python :</b> création de scripts et applications</li>
+                <li><b>C# :</b> POO, création d'applications système</li>
                 <li><b>Langues :</b> Français (Natif), Anglais (B2), Espagnol (B1)</li>
                 <li><b>Soft skills :</b> communication, travail d'équipe, flexibilité</li>
                 <li><b>Virtualisation : </b> hébergement d'une machine virtuelle sur une machine physique, paramétrage d'un OS</li>
@@ -98,7 +101,7 @@
                 <p>Un premier projet d'essai en classe pour mettre en pratique HTML et CSS.</p>
                 <p><i>Rôle : Écrire le code et le tester</i></p>
                 <p><i>Technologies : HTML, CSS</i></p>
-                <a href="Site%20vitrine/index.html">Lien du site vitrine</a>
+                <a class="lien-carte" href="Site%20vitrine/index.html">Lien du site vitrine </a>
             </article>
             <article>
                 <h3>Projet : Jeu Roblox (Travail en cours)</h3>
@@ -117,7 +120,7 @@
  
 
         <section id="veille">
-            <h2>Veille</h2>
+            <h2>Veille technologique</h2>
             <h3>Démarche de veille technologique</h3>
             <article>
                 <ol>
@@ -130,24 +133,74 @@
                 </ol>
             </article>
             <br>
-            <object class="pdf" data="PDFs/Veille_Techno.pdf" type="application/pdf">
-                <p>Le PDF ne s'affiche pas : <a href="PDFs/Veille_Techno.pdf">ouvrir la veille en PDF</a>.</p>
-            </object>
+            <div class="listeVeille">
+
+                    <!-- Sujet 1 -->
+                    <details class="sujetVeille">
+                        <summary>
+                            <h3 class="titreSujet">Sujet de veille n°1 - Informatique Quantique</h3>
+                        </summary>
+                        <div class="contenuSujet">
+                            <p class="descriptionSujet"></p>
+                            <ul class="listeArticles">
+                                <li>
+                                    <div>
+                                        <h4>Quantique : transformer la prouesse technologique en outil d'entreprise</h4>
+                                        <p>Cette chronique de Simon Fried (Classiq Technologies) rappelle que l'essor de l'informatique quantique repose encore sur une course au hardware : plus de qubits, correction d'erreurs, machines plus fiables. Le titre laisse entendre qu'elle plaide pour un passage de la prouesse technique à l'usage en entreprise.</p>
+                                    </div>
+                                    <a href="https://www.journaldunet.com/developpeur/1554721-quantique-transformer-la-prouesse-technologique-en-outil-d-entreprise/" class="PDFdownload" target="_blank">Lire l'article </a>
+                                </li>
+                                <li>
+                                    <div>
+                                        <h4>Ordinateur quantique : les États-Unis restreignent l'export de technologies clés</h4>
+                                        <p>Depuis le 15 décembre, quatre technologies clés du quantique et des puces avancées (cryogénie à l'hélium, logiciels Cryo-ECAD, lasers et cavités de précision, alimentation par la face arrière) exigent une licence d'export, quelle que soit la destination. Washington veut empêcher ses adversaires de casser des chiffrements, même si aucune machine capable de le faire n'existe encore.</p>
+                                    </div>
+                                    <a href="https://www.clubic.com/actualite-644164-pour-fabriquer-un-ordinateur-quantique-il-faudra-bientot-une-autorisation-americaine-a-l-export.html" class="PDFdownload" target="_blank">Lire l'article </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- Sujet 2 -->
+                    <details class="sujetVeille">
+                        <summary>
+                            <h3 class="titreSujet">Sujet de veille n°2 - Intelligence Artificielle</h3>
+                        </summary>
+                        <div class="contenuSujet">
+                            <p class="descriptionSujet"></p>
+                            <ul class="listeArticles">
+                                <li>
+                                    <div>
+                                        <h4>Une super IA quantique en 2026 ?</h4>
+                                        <p>Forbes place la Quantum AI parmi les grandes tendances de 2026, et IBM vise un avantage quantique vérifié par la communauté scientifique d'ici fin 2026. L'article tempère toutefois l'enthousiasme : la vraie convergence IA-quantique ne tient pas à l'émergence d'une conscience artificielle, mais à la vitesse à laquelle une puce classique parvient à nettoyer le bruit d'une puce quantique. Il mentionne aussi que la stratégie quantique française doit atteindre 3 milliards d'euros sur 2026-2030.</p>
+                                    </div>
+                                    <a href="https://www.clubic.com/dossier-631339-une-super-intelligence-quantique-en-2026-non-et-voila-ce-qui-se-passe-vraiment-dans-les-labos.html" class="PDFdownload" target="_blank">Lire l'article </a>
+                                </li>
+                                <li>
+                                    <div>
+                                        <h4>Microsoft alerte sur un langage entre machines incompréhensible pour les humains</h4>
+                                        <p>Le 8 décembre, Brad Smith, président de Microsoft, a appelé à mieux encadrer l'IA, estimant que la technologie évolue plus vite que la capacité collective à assurer la sécurité du public. Il s'inquiète de voir des agents d'IA communiquer entre eux au moyen de représentations que les humains ne peuvent pas directement comprendre, un phénomène parfois appelé « Neuralese ».</p>
+                                    </div>
+                                    <a href="https://burkina24.com/2026/12/10/intelligence-artificielle-microsoft-alerte-sur-un-langage-entre-machines-incomprehensible-pour-les-humains/" class="PDFdownload" target="_blank">Lire l'article </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+
+                </div>
         </section>
 
         <section id="contact">
             <h2>Contact</h2>
             <h4>Mes coordonnées : </h4>
             <p>Mail : <a href="mailto:nohanleroy@gmail.com">nohanleroy@gmail.com</a></p>
-            <p><a href="https://github.com/nohanleroy" target="_blank" rel="noopener"><img src="images/logo_github.png" alt="GitHub de Nohan Leroy" height="50"></a></p>
-            <form name="contact" id="form-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-                <input type="hidden" name="subject" value="Nouveau message depuis le portfolio (%{submissionId})">
-                <p class="cache"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <p><a class="logo-lien" href="https://github.com/nohanleroy" target="_blank" rel="noopener"><img src="images/logo_github.png" alt="GitHub de Nohan Leroy" height="50"></a></p>
+            <form action="" method="post">
                 <label for="nom">Nom:</label>
                 <input type="text" id="nom" name="nom" placeholder="Martin Dupont" required>
 
                 <label for="mail">Email:</label>
-                <input type="email" id="mail" name="email" placeholder="martindupont@email.com" required>
+                <input type="email" id="mail" name="mail" placeholder="martindupont@email.com" required>
 
                 <label for="msg">Message:</label>
                 <textarea id="msg" name="msg" rows="4" required></textarea>
@@ -175,7 +228,6 @@
                 <br>
                 <button type="submit">Envoyer</button>
                 <button type="reset">Annuler</button>
-                <p id="form-statut" class="form-statut" role="status" aria-live="polite"></p>
             </form>
         </section>
     </main>
